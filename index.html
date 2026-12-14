@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>谁是卧底 · 亲子欢乐版</title>
+  <style>
+    :root {
+      --bg-cream: #FFF8E7;
+      --card-bg: #FFFFFF;
+      --primary: #FF6B6B;
+      --primary-dark: #EE5253;
+      --secondary: #4ECDC4;
+      --secondary-dark: #38ADA9;
+      --accent-yellow: #FFD93D;
+      --accent-purple: #A29BFE;
+      --text-main: #2D3436;
+      --text-muted: #636E72;
+      --border-soft: #F1E5C8;
+      --shadow-card: 0 10px 25px rgba(255, 165, 2, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#FFE6A7 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      padding: 18px 16px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--accent-yellow);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 0 #E5B800;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .icon-btn {
+      background: #FFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 0 var(--border-soft);
+      transition: transform 0.1s;
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border-soft);
+    }
+
+    /* Card */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      border: 2px solid #FFF2D6;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Player Counter */
+    .counter-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFDF7;
+      border: 2px dashed #FFD93D;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .circle-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-yellow);
+      color: var(--text-main);
+      font-size: 24px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #E0B400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circle-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #E0B400;
+    }
+
+    .circle-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .player-count-display {
+      text-align: center;
+    }
+
+    .player-count-num {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .player-count-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Role Pills */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .role-badge {
+      background: #F8F9FA;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      border: 2px solid transparent;
+    }
+
+    .role-badge.civilian {
+      background: #E8F8F5;
+      border-color: #A3E4D7;
+    }
+
+    .role-badge.undercover {
+      background: #FDEDEC;
+      border-color: #F5B7B1;
+    }
+
+    .role-badge.blank {
+      background: #F4ECF7;
+      border-color: #D7BDE2;
+    }
+
+    .role-emoji {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .role-name {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .role-num {
+      font-size: 18px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .role-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding-top: 8px;
+      border-top: 1px solid #F1F2F6;
+    }
+
+    .mini-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid #DFE6E9;
+      background: #FFF;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toggle Switch */
+    .switch-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Category Chips */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cat-chip {
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #F1F2F6;
+      background: #FAFAFA;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+
+    .cat-chip.active {
+      background: #FFF8E1;
+      border-color: var(--accent-yellow);
+      box-shadow: 0 3px 0 #F3C623;
+    }
+
+    /* Primary CTA Button */
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      border-radius: 18px;
+      border: none;
+      background: var(--primary);
+      color: #FFF;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--primary-dark);
+      transition: transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      border: none;
+      background: var(--secondary);
+      color: #FFF;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--secondary-dark);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--secondary-dark);
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* Pass & Peek Card */
+    .peek-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .player-badge-pill {
+      background: var(--accent-yellow);
+      padding: 8px 20px;
+      border-radius: 99px;
+      font-weight: 900;
+      font-size: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 0 #E5B800;
+    }
+
+    .flip-card {
+      width: 100%;
+      min-height: 290px;
+      background: #FFF;
+      border-radius: 28px;
+      border: 4px solid var(--accent-yellow);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .cover-emoji {
+      font-size: 72px;
+      margin-bottom: 12px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .word-emoji-big {
+      font-size: 82px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .word-text-big {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .word-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #F8F9FA;
+      padding: 8px 14px;
+      border-radius: 12px;
+      line-height: 1.5;
+    }
+
+    /* Game Play Grid */
+    .starter-banner {
+      background: linear-gradient(135deg, #FFD93D 0%, #FFB800 100%);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 0 #E0A800;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .player-tile {
+      background: #FFF;
+      border: 2px solid #FFEAA7;
+      border-radius: 18px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 4px 0 #FFEAA7;
+      transition: all 0.15s;
+    }
+
+    .player-tile:active {
+      transform: translateY(2px);
+    }
+
+    .player-tile.eliminated {
+      background: #F1F2F6;
+      border-color: #DFE6E9;
+      box-shadow: none;
+      opacity: 0.72;
+      cursor: default;
+    }
+
+    .tile-avatar {
+      font-size: 30px;
+      margin-bottom: 4px;
+    }
+
+    .tile-name {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .tile-status {
+      font-size: 11px;
+      margin-top: 4px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .status-alive {
+      background: #E8F8F5;
+      color: #16A085;
+    }
+
+    .status-out-civ {
+      background: #DFE6E9;
+      color: #636E72;
+    }
+
+    .status-out-spy {
+      background: #FDEDEC;
+      color: #E74C3C;
+    }
+
+    .status-out-blank {
+      background: #F4ECF7;
+      color: #8E44AD;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFF;
+      border-radius: 24px;
+      padding: 22px;
+      width: 100%;
+      max-width: 400px;
+      max-height: 82vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid #DFE6E9;
+      font-size: 15px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--secondary);
+    }
+
+    .summary-word-box {
+      display: flex;
+      justify-content: space-around;
+      background: #FFF8E7;
+      padding: 14px;
+      border-radius: 16px;
+      margin: 14px 0;
+      border: 2px dashed #FFD93D;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">🕵️</div>
+        <div>
+          <h1 class="brand-title">谁是卧底 · 亲子版</h1>
+          <p class="brand-sub">带图识词 · 全家欢乐推理</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" onclick="openCustomModal()">➕加词</button>
+        <button class="icon-btn" onclick="openRulesModal()">📖玩法</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: SETUP -->
+    <section id="view-setup" class="view active">
+      <div class="card">
+        <div class="section-title">
+          <span>👨‍👩‍👧‍👦 第一步：确认参与人数</span>
+          <span style="font-size:12px; color:var(--text-muted); font-weight:600;">3 ~ 12 人</span>
+        </div>
+
+        <div class="counter-box">
+          <button class="circle-btn" id="btn-minus" onclick="changeTotal(-1)">−</button>
+          <div class="player-count-display">
+            <div class="player-count-num" id="total-players">4</div>
+            <div class="player-count-label">位家庭玩家</div>
+          </div>
+          <button class="circle-btn" id="btn-plus" onclick="changeTotal(1)">+</button>
+        </div>
+
+        <div class="roles-grid">
+          <div class="role-badge civilian">
+            <span class="role-emoji">🐰</span>
+            <div class="role-name">小平民</div>
+            <div class="role-num" id="count-civ">3</div>
+          </div>
+          <div class="role-badge undercover">
+            <span class="role-emoji">🦊</span>
+            <div class="role-name">小卧底</div>
+            <div class="role-num" id="count-spy">1</div>
+          </div>
+          <div class="role-badge blank">
+            <span class="role-emoji">👻</span>
+            <div class="role-name">白板宝宝</div>
+            <div class="role-num" id="count-blank">0</div>
+          </div>
+        </div>
+
+        <div class="role-controls">
+          <div>
+            <span>卧底人数：</span>
+            <button class="mini-btn" onclick="changeSpy(-1)">-</button>
+            <strong id="spy-inline" style="margin:0 6px;">1</strong>
+            <button class="mini-btn" onclick="changeSpy(1)">+</button>
+          </div>
+          <label class="switch-label">
+            <input type="checkbox" id="toggle-blank" onchange="toggleBlank()" />
+            <span>加入1张白板</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>🎨 第二步：选择亲子词库</span>
+          <span id="word-pool-count" style="font-size:12px; color:var(--secondary-dark);">共 60 组词</span>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+
+      <button class="btn-primary" onclick="confirmAndStart()">
+        <span>🎲 确认人数，开始发牌！</span>
+      </button>
+    </section>
+
+    <!-- VIEW 2: DEAL / PEEK CARDS -->
+    <section id="view-deal" class="view">
+      <div class="peek-stage">
+        <div class="player-badge-pill" id="deal-player-title">请 1 号玩家 拿好手机</div>
+
+        <div class="flip-card" id="deal-card">
+          <!-- Hidden State -->
+          <div id="card-hidden">
+            <div class="cover-emoji">🎁</div>
+            <h2 style="margin:0 0 8px; font-size:22px;">你的专属秘密词卡</h2>
+            <p style="margin:0; color:var(--text-muted); font-size:14px;">确认周围小伙伴没有偷看哦！</p>
+          </div>
+
+          <!-- Revealed State -->
+          <div id="card-revealed" style="display:none;">
+            <div class="word-emoji-big" id="reveal-emoji">🍎</div>
+            <div class="word-text-big" id="reveal-word">苹果</div>
+            <div class="word-hint" id="reveal-hint">记住图片和词语，用一句话形容它，但不要直接说出这个词！</div>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="btn-reveal" onclick="revealCurrentCard()">👀 点击查看我的词语</button>
+        <button class="btn-secondary" id="btn-next-player" style="display:none;" onclick="nextPlayerDeal()">🙈 记住了，传给下一位</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PLAYING & VOTING -->
+    <section id="view-play" class="view">
+      <div class="starter-banner">
+        <span id="starter-text">🎤 建议从 2 号玩家 开始描述！</span>
+        <button class="mini-btn" style="border:none; background:#FFF;" onclick="rerollStarter()">换一位</button>
+      </div>
+
+      <div class="card" style="padding:16px;">
+        <div class="section-title" style="margin-bottom:6px;">
+          <span>🗳️ 发言结束，点击头像投票淘汰</span>
+        </div>
+        <p style="margin:0 0 14px; font-size:12px; color:var(--text-muted);">
+          大家轮流用一句话描述自己的词语，每轮投票选出最像“卧底”的玩家！
+        </p>
+
+        <div class="players-grid" id="players-grid"></div>
+
+        <div style="display:flex; gap:10px;">
+          <button class="icon-btn" style="flex:1; justify-content:center; padding:12px;" onclick="openForgotModal()">🫣 忘词偷看</button>
+          <button class="icon-btn" style="flex:1; justify-content:center; padding:12px;" onclick="resetToSetup()">🔄 重新开局</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: RESULT -->
+    <section id="view-result" class="view">
+      <div class="card" style="text-align:center; padding:26px 20px;">
+        <div id="result-trophy" style="font-size:68px; margin-bottom:8px;">🏆</div>
+        <h2 id="result-title" style="margin:0 0 6px; font-size:26px; color:var(--primary);">小平民大获全胜！</h2>
+        <p id="result-desc" style="margin:0; color:var(--text-muted); font-size:14px;">成功找出了隐藏的小卧底！</p>
+
+        <div class="summary-word-box">
+          <div>
+            <div style="font-size:12px; color:var(--text-muted); font-weight:700;">🐰 平民词</div>
+            <div id="res-civ-word" style="font-size:20px; font-weight:900; margin-top:4px;">🍎 苹果</div>
+          </div>
+          <div style="width:2px; background:#FFEAA7;"></div>
+          <div>
+            <div style="font-size:12px; color:var(--text-muted); font-weight:700;">🦊 卧底词</div>
+            <div id="res-spy-word" style="font-size:20px; font-weight:900; margin-top:4px;">🍐 梨子</div>
+          </div>
+        </div>
+
+        <div id="result-players-list" style="text-align:left; font-size:14px; background:#FAFAFA; padding:12px 14px; border-radius:14px; margin-bottom:18px; line-height:1.8;"></div>
+
+        <button class="btn-primary" style="margin-bottom:10px;" onclick="playAgainSameSettings()">🎲 原班人马再来一局</button>
+        <button class="icon-btn" style="width:100%; justify-content:center; padding:12px;" onclick="resetToSetup()">⚙️ 修改人数或词库</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: RULES -->
+  <div class="modal-backdrop" id="modal-rules" onclick="closeModal('modal-rules')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 style="margin-top:0;">📖 亲子版玩法小贴士</h3>
+      <p style="font-size:14px; line-height:1.6; color:var(--text-main);">
+        <strong>1. 秘密看词：</strong>按编号依次传递手机，点击查看自己的图片和词语（白板宝宝没有词，要靠听别人描述来猜哦）。<br><br>
+        <strong>2. 轮流描述：</strong>每人用<strong>一句话</strong>形容自己的词语，不能直接说出词里的字。小朋友可以用动作或声音模仿！<br>
+        <em>例如词语是“大象”，可以说：“它的鼻子长长的，耳朵像大扇子。”</em><br><br>
+        <strong>3. 投票找卧底：</strong>一轮说完后大家一起倒数“3、2、1”指向怀疑的人，得票最多的玩家点击头像揭晓身份。<br><br>
+        <strong>4. 获胜条件：</strong>找出所有卧底则<strong>平民胜</strong>；卧底坚持到只剩最后 2 人（或与平民人数相等）则<strong>卧底胜</strong>！
+      </p>
+      <button class="btn-primary" onclick="closeModal('modal-rules')">知道啦！</button>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOM WORDS -->
+  <div class="modal-backdrop" id="modal-custom" onclick="closeModal('modal-custom')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 style="margin-top:0;">➕ 添加家庭专属词组</h3>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:-6px;">添加宝宝最熟悉的玩具、绘本或家人昵称！</p>
+      <input class="input-field" id="custom-civ" placeholder="平民词（例如：奥特曼）" maxlength="10" />
+      <input class="input-field" id="custom-spy" placeholder="卧底词（例如：蜘蛛侠）" maxlength="10" />
+      <button class="btn-secondary" style="margin-bottom:14px;" onclick="addCustomWord()">保存到自定义词库</button>
+      <div id="custom-list" style="font-size:13px; color:var(--text-muted); max-height:140px; overflow-y:auto;"></div>
+      <button class="icon-btn" style="width:100%; justify-content:center; margin-top:12px;" onclick="closeModal('modal-custom')">关闭</button>
+    </div>
+  </div>
+
+  <!-- MODAL: FORGOT WORD -->
+  <div class="modal-backdrop" id="modal-forgot" onclick="closeModal('modal-forgot')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 style="margin-top:0;">🫣 忘记词语了？</h3>
+      <p style="font-size:13px; color:var(--text-muted);">点击你自己的编号悄悄看一眼（别被别人看见）：</p>
+      <div id="forgot-buttons" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px;"></div>
+      <div id="forgot-display" style="display:none; text-align:center; background:#FFF8E7; padding:14px; border-radius:14px; margin-bottom:12px;">
+        <div id="forgot-word-show" style="font-size:24px; font-weight:900; color:var(--primary);"></div>
+      </div>
+      <button class="icon-btn" style="width:100%; justify-content:center;" onclick="closeModal('modal-forgot')">看好了，关闭</button>
+    </div>
+  </div>
+
+  <script>
+    // 60 Kids-Friendly Word Pairs with Emojis
+    const WORD_BANK = {
+      all: { name: "全部随机", icon: "🌈" },
+      animals: {
+        name: "动物世界", icon: "🦁",
+        pairs: [
+          { civ: "大象", civE: "🐘", spy: "河马", spyE: "🦛" },
+          { civ: "小兔子", civE: "🐰", spy: "小仓鼠", spyE: "🐹" },
+          { civ: "长颈鹿", civE: "🦒", spy: "斑马", spyE: "🦓" },
+          { civ: "小老虎", civE: "🐯", spy: "小狮子", spyE: "🦁" },
+          { civ: "企鹅", civE: "🐧", spy: "北极熊", spyE: "🐻‍❄️" },
+          { civ: "小蜜蜂", civE: "🐝", spy: "花蝴蝶", spyE: "🦋" },
+          { civ: "小金鱼", civE: "🐠", spy: "小乌龟", spyE: "🐢" },
+          { civ: "大熊猫", civE: "🐼", spy: "考拉", spyE: "🐨" },
+          { civ: "小猫咪", civE: "🐱", spy: "小狗狗", spyE: "🐶" },
+          { civ: "恐龙", civE: "🦖", spy: "鳄鱼", spyE: "🐊" }
+        ]
+      },
+      food: {
+        name: "美味食物", icon: "🍓",
+        pairs: [
+          { civ: "苹果", civE: "🍎", spy: "梨子", spyE: "🍐" },
+          { civ: "西瓜", civE: "🍉", spy: "哈密瓜", spyE: "🍈" },
+          { civ: "冰淇淋", civE: "🍦", spy: "棒棒糖", spyE: "🍭" },
+          { civ: "包子", civE: "🥟", spy: "馒头", spyE: "🍞" },
+          { civ: "牛奶", civE: "🥛", spy: "酸奶", spyE: "🥤" },
+          { civ: "草莓", civE: "🍓", spy: "樱桃", spyE: "🍒" },
+          { civ: "汉堡包", civE: "🍔", spy: "三明治", spyE: "🥪" },
+          { civ: "香蕉", civE: "🍌", spy: "玉米", spyE: "🌽" },
+          { civ: "蛋糕", civE: "🎂", spy: "饼干", spyE: "🍪" },
+          { civ: "面条", civE: "🍜", spy: "米饭", spyE: "🍚" }
+        ]
+      },
+      daily: {
+        name: "日常用品", icon: "🧸",
+        pairs: [
+          { civ: "牙刷", civE: "🪥", spy: "梳子", spyE: "🪮" },
+          { civ: "雨伞", civE: "☂️", spy: "雨衣", spyE: "🧥" },
+          { civ: "枕头", civE: "🛏️", spy: "被子", spyE: "🛋️" },
+          { civ: "书包", civE: "🎒", spy: "行李箱", spyE: "🧳" },
+          { civ: "水杯", civE: "🥤", spy: "奶瓶", spyE: "🍼" },
+          { civ: "太阳镜", civE: "🕶️", spy: "放大镜", spyE: "🔍" },
+          { civ: "积木", civE: "🧱", spy: "拼图", spyE: "🧩" },
+          { civ: "铅笔", civE: "✏️", spy: "蜡笔", spyE: "🖍️" },
+          { civ: "气球", civE: "🎈", spy: "泡泡", spyE: "🫧" },
+          { civ: "帽子", civE: "🧢", spy: "围巾", spyE: "🧣" }
+        ]
+      },
+      vehicle: {
+        name: "交通工具", icon: "🚒",
+        pairs: [
+          { civ: "消防车", civE: "🚒", spy: "救护车", spyE: "🚑" },
+          { civ: "飞机", civE: "✈️", spy: "直升机", spyE: "🚁" },
+          { civ: "自行车", civE: "🚲", spy: "滑板车", spyE: "🛴" },
+          { civ: "火车", civE: "🚂", spy: "地铁", spyE: "🚇" },
+          { civ: "轮船", civE: "🚢", spy: "潜水艇", spyE: "🚤" },
+          { civ: "公交车", civE: "🚌", spy: "出租车", spyE: "🚕" },
+          { civ: "火箭", civE: "🚀", spy: "热气球", spyE: "🎈" },
+          { civ: "挖掘机", civE: "🚜", spy: "大卡车", spyE: "🚚" },
+          { civ: "警车", civE: "🚓", spy: "校车", spyE: "🚐" },
+          { civ: "摩托车", civE: "🏍️", spy: "三轮车", spyE: "🛺" }
+        ]
+      },
+      fairy: {
+        name: "童话角色", icon: "👑",
+        pairs: [
+          { civ: "孙悟空", civE: "🐵", spy: "猪八戒", spyE: "🐷" },
+          { civ: "公主", civE: "👸", spy: "仙女", spyE: "🧚" },
+          { civ: "超人", civE: "🦸", spy: "蜘蛛侠", spyE: "🕷️" },
+          { civ: "圣诞老人", civE: "🎅", spy: "雪人", spyE: "⛄" },
+          { civ: "机器人", civE: "🤖", spy: "外星人", spyE: "👽" },
+          { civ: "美人鱼", civE: "🧜‍♀️", spy: "小海豚", spyE: "🐬" },
+          { civ: "小丑", civE: "🤡", spy: "魔术师", spyE: "🎩" },
+          { civ: "警察叔叔", civE: "👮", spy: "消防员", spyE: "🧑‍🚒" },
+          { civ: "医生", civE: "🩺", spy: "护士", spyE: "💉" },
+          { civ: "宇航员", civE: "🧑‍🚀", spy: "飞行员", spyE: "👨‍✈️" }
+        ]
+      },
+      nature: {
+        name: "自然天气", icon: "🌞",
+        pairs: [
+          { civ: "太阳", civE: "☀️", spy: "月亮", spyE: "🌙" },
+          { civ: "下雪", civE: "❄️", spy: "下雨", spyE: "🌧️" },
+          { civ: "彩虹", civE: "🌈", spy: "白云", spyE: "☁️" },
+          { civ: "大海", civE: "🌊", spy: "游泳池", spyE: "🏊" },
+          { civ: "大树", civE: "🌳", spy: "小草", spyE: "🌱" },
+          { civ: "星星", civE: "⭐", spy: "萤火虫", spyE: "✨" },
+          { civ: "沙滩", civE: "🏖️", spy: "沙漠", spyE: "🏜️" },
+          { civ: "向日葵", civE: "🌻", spy: "玫瑰花", spyE: "🌹" },
+          { civ: "闪电", civE: "⚡", spy: "烟花", spyE: "🎆" },
+          { civ: "高山", civE: "⛰️", spy: "火山", spyE: "🌋" }
+        ]
+      }
+    };
+
+    const AVATARS = ["🐶", "🐱", "🐭", "🐹", "🐰", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐸"];
+
+    let state = {
+      totalPlayers: 4,
+      spyCount: 1,
+      hasBlank: false,
+      selectedCategory: "all",
+      customPairs: JSON.parse(localStorage.getItem("undercover_kids_custom") || "[]"),
+      players: [], // { id, avatar, role: 'civ'|'spy'|'blank', word, emoji, eliminated }
+      currentWordPair: null,
+      dealIndex: 0
+    };
+
+    function init() {
+      renderCategories();
+      updateRoleCounts();
+      renderCustomList();
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById("category-grid");
+      grid.innerHTML = "";
+      const keys = Object.keys(WORD_BANK);
+      keys.forEach(key => {
+        const div = document.createElement("div");
+        div.className = `cat-chip ${state.selectedCategory === key ? "active" : ""}`;
+        div.innerHTML = `<span>${WORD_BANK[key].icon}</span><span>${WORD_BANK[key].name}</span>`;
+        div.onclick = () => {
+          state.selectedCategory = key;
+          renderCategories();
+        };
+        grid.appendChild(div);
+      });
+
+      if (state.customPairs.length > 0) {
+        const div = document.createElement("div");
+        div.className = `cat-chip ${state.selectedCategory === "custom" ? "active" : ""}`;
+        div.innerHTML = `<span>💖</span><span>自定义(${state.customPairs.length})</span>`;
+        div.onclick = () => {
+          state.selectedCategory = "custom";
+          renderCategories();
+        };
+        grid.appendChild(div);
+      }
+
+      const totalBuiltIn = Object.keys(WORD_BANK).reduce((sum, k) => sum + (WORD_BANK[k].pairs ? WORD_BANK[k].pairs.length : 0), 0);
+      document.getElementById("word-pool-count").textContent = `共 ${totalBuiltIn + state.customPairs.length} 组词`;
+    }
+
+    function changeTotal(delta) {
+      const next = state.totalPlayers + delta;
+      if (next < 3 || next > 12) return;
+      state.totalPlayers = next;
+      // Auto recommend spy count
+      if (next <= 5) state.spyCount = 1;
+      else if (next <= 8) state.spyCount = 2;
+      else state.spyCount = 3;
+
+      if (next < 4) {
+        state.hasBlank = false;
+        document.getElementById("toggle-blank").checked = false;
+      }
+      updateRoleCounts();
+    }
+
+    function changeSpy(delta) {
+      const maxSpy = Math.max(1, Math.floor((state.totalPlayers - (state.hasBlank ? 1 : 0) - 1) / 2));
+      const next = state.spyCount + delta;
+      if (next < 1 || next > maxSpy) return;
+      state.spyCount = next;
+      updateRoleCounts();
+    }
+
+    function toggleBlank() {
+      const checked = document.getElementById("toggle-blank").checked;
+      if (checked && state.totalPlayers < 4) {
+        alert("至少需要 4 名玩家才能加入白板宝宝哦！");
+        document.getElementById("toggle-blank").checked = false;
+        return;
+      }
+      state.hasBlank = checked;
+      const maxSpy = Math.max(1, Math.floor((state.totalPlayers - (state.hasBlank ? 1 : 0) - 1) / 2));
+      if (state.spyCount > maxSpy) state.spyCount = maxSpy;
+      updateRoleCounts();
+    }
+
+    function updateRoleCounts() {
+      const blankCount = state.hasBlank ? 1 : 0;
+      const civCount = state.totalPlayers - state.spyCount - blankCount;
+
+      document.getElementById("total-players").textContent = state.totalPlayers;
+      document.getElementById("count-civ").textContent = civCount;
+      document.getElementById("count-spy").textContent = state.spyCount;
+      document.getElementById("count-blank").textContent = blankCount;
+      document.getElementById("spy-inline").textContent = state.spyCount;
+
+      document.getElementById("btn-minus").disabled = state.totalPlayers <= 3;
+      document.getElementById("btn-plus").disabled = state.totalPlayers >= 12;
+    }
+
+    function getWordPool() {
+      if (state.selectedCategory === "custom" && state.customPairs.length > 0) {
+        return state.customPairs;
+      }
+      if (state.selectedCategory === "all") {
+        let all = [...state.customPairs];
+        Object.keys(WORD_BANK).forEach(k => {
+          if (WORD_BANK[k].pairs) all = all.concat(WORD_BANK[k].pairs);
+        });
+        return all;
+      }
+      return WORD_BANK[state.selectedCategory].pairs;
+    }
+
+    function confirmAndStart() {
+      const pool = getWordPool();
+      const rawPair = pool[Math.floor(Math.random() * pool.length)];
+      // Randomly swap civ and spy word so it's unpredictable
+      const swap = Math.random() > 0.5;
+      const pair = swap
+        ? { civ: rawPair.spy, civE: rawPair.spyE, spy: rawPair.civ, spyE: rawPair.civE }
+        : { ...rawPair };
+
+      state.currentWordPair = pair;
+
+      const blankCount = state.hasBlank ? 1 : 0;
+      const civCount = state.totalPlayers - state.spyCount - blankCount;
+
+      let roles = [];
+      for (let i = 0; i < civCount; i++) roles.push("civ");
+      for (let i = 0; i < state.spyCount; i++) roles.push("spy");
+      for (let i = 0; i < blankCount; i++) roles.push("blank");
+
+      // Shuffle roles
+      for (let i = roles.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [roles[i], roles[j]] = [roles[j], roles[i]];
+      }
+
+      state.players = roles.map((role, idx) => ({
+        id: idx + 1,
+        avatar: AVATARS[idx % AVATARS.length],
+        role,
+        word: role === "civ" ? pair.civ : role === "spy" ? pair.spy : "白板宝宝",
+        emoji: role === "civ" ? pair.civE : role === "spy" ? pair.spyE : "👻",
+        eliminated: false
+      }));
+
+      state.dealIndex = 0;
+      showView("view-deal");
+      setupDealScreen();
+    }
+
+    function setupDealScreen() {
+      const p = state.players[state.dealIndex];
+      document.getElementById("deal-player-title").textContent = `请 ${p.id} 号玩家 ${p.avatar} 拿好手机`;
+      document.getElementById("card-hidden").style.display = "block";
+      document.getElementById("card-revealed").style.display = "none";
+      document.getElementById("btn-reveal").style.display = "flex";
+      document.getElementById("btn-next-player").style.display = "none";
+    }
+
+    function revealCurrentCard() {
+      const p = state.players[state.dealIndex];
+      document.getElementById("card-hidden").style.display = "none";
+      document.getElementById("card-revealed").style.display = "block";
+      document.getElementById("reveal-emoji").textContent = p.emoji;
+      document.getElementById("reveal-word").textContent = p.word;
+
+      if (p.role === "blank") {
+        document.getElementById("reveal-hint").textContent = "你是白板宝宝！你没有词语，仔细听大家怎么形容，跟着编一个吧！";
+      } else {
+        document.getElementById("reveal-hint").textContent = "记住图片和词语，用一句话形容它，千万不要直接说出这个词！";
+      }
+
+      document.getElementById("btn-reveal").style.display = "none";
+      const nextBtn = document.getElementById("btn-next-player");
+      nextBtn.style.display = "block";
+      nextBtn.textContent = state.dealIndex === state.players.length - 1
+        ? "🚀 我是最后一位，开始游戏！"
+        : `🙈 记住了，传给 ${p.id + 1} 号玩家`;
+    }
+
+    function nextPlayerDeal() {
+      if (state.dealIndex < state.players.length - 1) {
+        state.dealIndex++;
+        setupDealScreen();
+      } else {
+        startPlayingPhase();
+      }
+    }
+
+    function startPlayingPhase() {
+      showView("view-play");
+      rerollStarter();
+      renderPlayersGrid();
+    }
+
+    function rerollStarter() {
+      const alive = state.players.filter(p => !p.eliminated);
+      const chosen = alive[Math.floor(Math.random() * alive.length)];
+      document.getElementById("starter-text").textContent = `🎤 建议从 ${chosen.id} 号玩家 ${chosen.avatar} 开始描述！`;
+    }
+
+    function renderPlayersGrid() {
+      const grid = document.getElementById("players-grid");
+      grid.innerHTML = "";
+      state.players.forEach(p => {
+        const tile = document.createElement("div");
+        tile.className = `player-tile ${p.eliminated ? "eliminated" : ""}`;
+
+        let statusHtml = `<span class="tile-status status-alive">发言中</span>`;
+        if (p.eliminated) {
+          if (p.role === "spy") statusHtml = `<span class="tile-status status-out-spy">🦊 是卧底！</span>`;
+          else if (p.role === "blank") statusHtml = `<span class="tile-status status-out-blank">👻 是白板！</span>`;
+          else statusHtml = `<span class="tile-status status-out-civ">🐰 是平民</span>`;
+        }
+
+        tile.innerHTML = `
+          <div class="tile-avatar">${p.avatar}</div>
+          <div class="tile-name">${p.id} 号玩家</div>
+          ${statusHtml}
+        `;
+
+        if (!p.eliminated) {
+          tile.onclick = () => eliminatePlayer(p.id);
+        }
+        grid.appendChild(tile);
+      });
+    }
+
+    function eliminatePlayer(id) {
+      const p = state.players.find(item => item.id === id);
+      if (!p || p.eliminated) return;
+
+      const roleName = p.role === "spy" ? "小卧底 🦊" : p.role === "blank" ? "白板宝宝 👻" : "小平民 🐰";
+      if (!confirm(`确定大家投票淘汰【${p.id} 号玩家】吗？`)) return;
+
+      p.eliminated = true;
+      renderPlayersGrid();
+
+      setTimeout(() => {
+        alert(`揭晓身份：${p.id} 号玩家是【${roleName}】！`);
+        checkWinCondition();
+      }, 120);
+    }
+
+    function checkWinCondition() {
+      const aliveSpies = state.players.filter(p => !p.eliminated && p.role === "spy").length;
+      const aliveCivs = state.players.filter(p => !p.eliminated && p.role === "civ").length;
+      const aliveTotal = state.players.filter(p => !p.eliminated).length;
+
+      if (aliveSpies === 0) {
+        showResult(true);
+      } else if (aliveSpies >= aliveCivs || aliveTotal <= 2) {
+        showResult(false);
+      }
+    }
+
+    function showResult(civWin) {
+      showView("view-result");
+      document.getElementById("result-trophy").textContent = civWin ? "🎉" : "🦊";
+      document.getElementById("result-title").textContent = civWin ? "小平民大获全胜！" : "小卧底成功隐藏！";
+      document.getElementById("result-desc").textContent = civWin
+        ? "火眼金睛！所有小卧底都被找出来啦！"
+        : "太厉害啦！小卧底成功坚持到了最后！";
+
+      document.getElementById("res-civ-word").textContent = `${state.currentWordPair.civE} ${state.currentWordPair.civ}`;
+      document.getElementById("res-spy-word").textContent = `${state.currentWordPair.spyE} ${state.currentWordPair.spy}`;
+
+      const listHtml = state.players.map(p => {
+        const tag = p.role === "spy" ? "🦊 小卧底" : p.role === "blank" ? "👻 白板宝宝" : "🐰 小平民";
+        return `<div><strong>${p.id} 号 ${p.avatar}</strong>：${tag}（${p.word}）</div>`;
+      }).join("");
+      document.getElementById("result-players-list").innerHTML = listHtml;
+    }
+
+    function playAgainSameSettings() {
+      confirmAndStart();
+    }
+
+    function resetToSetup() {
+      showView("view-setup");
+    }
+
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    // Modals
+    function openRulesModal() {
+      document.getElementById("modal-rules").classList.add("open");
+    }
+
+    function openCustomModal() {
+      renderCustomList();
+      document.getElementById("modal-custom").classList.add("open");
+    }
+
+    function addCustomWord() {
+      const civ = document.getElementById("custom-civ").value.trim();
+      const spy = document.getElementById("custom-spy").value.trim();
+      if (!civ || !spy) {
+        alert("请同时输入平民词和卧底词哦！");
+        return;
+      }
+      state.customPairs.unshift({ civ, civE: "⭐", spy, spyE: "🌟" });
+      localStorage.setItem("undercover_kids_custom", JSON.stringify(state.customPairs));
+      document.getElementById("custom-civ").value = "";
+      document.getElementById("custom-spy").value = "";
+      state.selectedCategory = "custom";
+      renderCategories();
+      renderCustomList();
+    }
+
+    function renderCustomList() {
+      const box = document.getElementById("custom-list");
+      if (state.customPairs.length === 0) {
+        box.innerHTML = "暂无自定义词组";
+        return;
+      }
+      box.innerHTML = state.customPairs.map((item, idx) => `
+        <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #EEE;">
+          <span>${item.civ} VS ${item.spy}</span>
+          <span style="color:#E74C3C; cursor:pointer;" onclick="deleteCustom(${idx})">删除</span>
+        </div>
+      `).join("");
+    }
+
+    function deleteCustom(idx) {
+      state.customPairs.splice(idx, 1);
+      localStorage.setItem("undercover_kids_custom", JSON.stringify(state.customPairs));
+      if (state.customPairs.length === 0 && state.selectedCategory === "custom") {
+        state.selectedCategory = "all";
+      }
+      renderCategories();
+      renderCustomList();
+    }
+
+    function openForgotModal() {
+      const container = document.getElementById("forgot-buttons");
+      document.getElementById("forgot-display").style.display = "none";
+      container.innerHTML = "";
+      state.players.forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = "icon-btn";
+        btn.style.justifyContent = "center";
+        btn.textContent = `${p.id}号 ${p.avatar}`;
+        btn.onclick = () => {
+          document.getElementById("forgot-display").style.display = "block";
+          document.getElementById("forgot-word-show").textContent = `${p.emoji} ${p.word}`;
+        };
+        container.appendChild(btn);
+      });
+      document.getElementById("modal-forgot").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    init();
+  </script>
+</body>
+</html>
